@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counters</title>
+
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+            height: 100vh;
+            background: url('kk.jpg') center/cover no-repeat;
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: rgb(81, 221, 221);
+            text-shadow: 1px 1px 4px rgb(0, 0, 0);
+        }
+        h1{
+            color: rgb(225, 224, 224);
+            margin-bottom: 20px;
+        }
+        .btn{
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 18px;              /* fixed: font: size 18px; */
+            color: beige;
+            border: none;
+            border-radius: 5%;
+            cursor: pointer;
+        }
+        .btn-inc{
+            background: rgb(25, 26, 25);
+        }
+        .btn-dec{
+            background: rgb(255, 136, 0);
+        }
+        .btn-reset{
+            background: rgb(255, 0, 200);
+        }
+        #value{
+            font-size: larger;
+            margin-top: 20px;
+            background: white;
+            width: 120px;
+            margin: auto;
+            padding: 10px;
+            border: 2px solid;
+            border-radius: 8px;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <h1>COUNTERS</h1>
+
+    <div>
+        <button onclick="inc()" class="btn btn-inc">+</button>
+        <button onclick="dec()" class="btn btn-dec">-</button>
+        <button onclick="reset()" class="btn btn-reset">RESET</button>
+    </div>
+
+    <p id="value">0</p>
+    
+    <script>
+        let count = 0;
+
+        function render(){
+            document.getElementById("value").innerHTML = count;
+        }
+
+        function inc(){
+            count++;
+            render();
+        }
+
+        function dec(){
+            count--;
+            render();
+        }
+
+        function reset(){
+            count = 0;
+            render();
+        }
+    </script>
+</body>
+</html>
